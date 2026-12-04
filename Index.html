@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxímetro</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f3f5;
+  padding: 20px;
+  text-align: center;
+}
+.contenedor {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: 30px auto;
+}
+h1 { color: #222; }
+input, select, button {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  font-size: 18px;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+button {
+  background: #1769aa;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+#resultado {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 25px;
+  color: #1769aa;
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+<h1>🚕 TAXÍMETRO</h1>
+
+<p>Ingresá los kilómetros recorridos:</p>
+
+<input type="number" id="km"
+placeholder="Ejemplo: 5.5" step="0.01" min="0">
+
+<p>Seleccioná la tarifa:</p>
+
+<select id="tarifa">
+<option value="dia">Diurna</option>
+<option value="noche">Nocturna</option>
+</select>
+
+<button onclick="calcular()">CALCULAR VIAJE</button>
+
+<div id="resultado">Importe: $0</div>
+
+</div>
+
+<script>
+function calcular() {
+  let km = parseFloat(
+    document.getElementById("km").value.replace(",", ".")
+  );
+
+  if (isNaN(km) || km < 0) {
+    document.getElementById("resultado").innerText =
+      "Ingresá los kilómetros";
+    return;
+  }
+
+  let tarifa = document.getElementById("tarifa").value;
+
+  let bajada = tarifa === "dia" ? 2550 : 3060;
+  let valorKm = tarifa === "dia" ? 127.50 : 153;
+
+  let total = bajada + (km * valorKm);
+
+  document.getElementById("resultado").innerText =
+    "TOTAL: $" + total.toLocaleString("es-AR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+}
+</script>
+
+</body>
+</html>
