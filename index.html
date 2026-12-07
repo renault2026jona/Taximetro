@@ -78,10 +78,11 @@ function calcular() {
 
   let tarifa = document.getElementById("tarifa").value;
 
-  let bajada = tarifa === "dia" ? 2550 : 3060;
-  let valorKm = tarifa === "dia" ? 1275 : 1530
-
-  let total = bajada + (km * valorKm);
+  JavaScript
+let bajada = tarifa === "dia" ? 2550 : 3060;
+let valorFicha = tarifa === "dia" ? 255 : 306;
+let fichas = Math.floor(km * 1000 / 200);
+let total = bajada + (fichas * valorFicha);
 
   document.getElementById("resultado").innerText =
     "TOTAL: $" + total.toLocaleString("es-AR", {
